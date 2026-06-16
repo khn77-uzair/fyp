@@ -5,8 +5,9 @@
  * Also handles authenticated scan history via the auth backend.
  */
 
-// Use relative paths — Vite proxy routes to the correct backend
-const API_BASE = '';
+// Use environment variables in production, fall back to relative paths for local development proxy
+const AUTH_BASE = import.meta.env.VITE_API_URL || '';
+const PYTHON_BASE = import.meta.env.VITE_PYTHON_API_URL || '';
 const AUTH_API = '/api/auth';
 
 /**
@@ -23,8 +24,16 @@ async function apiFetch(endpoint, options = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30000);
 
+  // Dynamically route endpoints based on target service
+  let baseUrl = '';
+  if (endpoint.startsWith('/api/auth') || endpoint.startsWith('/api/ai')) {
+    baseUrl = AUTH_BASE;
+  } else {
+    baseUrl = PYTHON_BASE;
+  }
+
   try {
-    const res = await fetch(`${API_BASE}${endpoint}`, {
+    const res = await fetch(`${baseUrl}${endpoint}`, {
       ...options,
       signal: controller.signal,
       headers: {

@@ -60,11 +60,11 @@ export default function LoginPage({ onSwitchToSignup }) {
           <div className="auth-grid-overlay" />
         </div>
 
+        
         <div className="auth-form-wrapper">
           {loading && (
             <div className="auth-loading-overlay">
               <div className="auth-loading-spinner">
-                <img src="/src/assets/laptop_logo.png" alt="Loading" className="loading-logo-anim" />
                 <div className="spinner-ring"></div>
               </div>
             </div>

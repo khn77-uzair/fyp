@@ -7,6 +7,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Send, Bot, User, Minimize2, Maximize2, Loader, Paperclip, Mic, Square, Trash2 } from 'lucide-react';
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 // ── System prompt for the AI Technical Support Assistant ─────────────────────
 const SYSTEM_PROMPT = `You are a professional, friendly, and highly capable AI Laptop Technical Support Assistant developed for LapGuard AI.
 TONE & STYLE:
@@ -23,7 +25,7 @@ CORE SCOPE:
 
 // ── Call Backend Chat API ──────────────────────────────
 async function callBackendChat(messages) {
-  const response = await fetch('/api/ai/chat', {
+  const response = await fetch(`${API_URL}/api/ai/chat`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -146,7 +148,7 @@ What laptop issue can I help you with today?`,
       const formData = new FormData();
       formData.append('audio', audioBlob, 'audio.webm');
 
-      const res = await fetch(`/api/ai/voice`, {
+      const res = await fetch(`${API_URL}/api/ai/voice`, {
         method: 'POST',
         body: formData,
       });
@@ -417,7 +419,7 @@ What laptop issue can I help you with today?`,
         formData.append('image', imageFileToSend);
         if (text) formData.append('text', text);
 
-        const response = await fetch('/api/ai/vision', {
+        const response = await fetch(`${API_URL}/api/ai/vision`, {
           method: 'POST',
           body: formData,
         });

@@ -7,7 +7,8 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const API_BASE = '/api/ai';
+const API_URL = import.meta.env.VITE_API_URL || '';
+const API_BASE = `${API_URL}/api/ai`;
 
 async function callBackendChat(messages) {
   const res = await fetch(`${API_BASE}/chat`, {

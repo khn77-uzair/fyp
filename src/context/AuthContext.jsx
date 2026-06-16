@@ -8,8 +8,9 @@ import { createContext, useContext, useState, useEffect, useCallback } from 'rea
 
 const AuthContext = createContext(null);
 
-// Use relative path — Vite proxy handles routing to the auth backend
-const AUTH_API = '/api/auth';
+// Use environment variable in production, fall back to relative path for local development proxy
+const API_URL = import.meta.env.VITE_API_URL || '';
+const AUTH_API = `${API_URL}/api/auth`;
 
 /**
  * Safely parse JSON from a fetch Response.
